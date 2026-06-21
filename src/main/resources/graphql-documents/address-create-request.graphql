@@ -1,0 +1,20 @@
+# 📍 Первинне встановлення юридичної адреси ОСББ
+# Файл: address-create-request.graphql
+
+mutation CreateOsbbAddress {
+    upsertOsbbAddress(input: {
+        osbbId: 1,
+        addressType: LEGAL,
+        addressCode: "UA12020010010034456"
+        cityType: CITY
+        cityName: "Дніпро"
+        streetType: STREET
+        streetName: "Європейська"
+        houseNumber: "12А"
+    }) {
+        id             # <--- Сервер поверне згенерований ID адреси
+        fullAddress    # <--- Перевіряємо автоматично зібраний рядок
+        addressCode
+        addressType    # <--- Перевіряємо, що вона збереглася як LEGAL за замовчуванням
+    }
+}

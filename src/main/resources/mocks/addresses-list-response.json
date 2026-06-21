@@ -1,0 +1,16 @@
+{
+  "data": {
+    "addressesList": [
+      {
+        "id": "101",
+        "cityType": "CITY",
+        "cityName": "Дніпро",
+        "streetType": "STREET",
+        "streetName": "Європейська",
+        "houseNumber": "12А",
+        "fullAddress": "м. Дніпро, вул. Європейська, буд. 12А",
+        "addressType": "LEGAL"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+# ✍️ Збереження нових фінансових показників квартири з фіксацією в лог
+# Файл: page-billing-update-example.graphql
+
+mutation UpdateBillingBalanceInline {
+    updateBillingBalance(input: {
+        apartmentId: 77
+        monthId: 101
+        accruedTotal: 500.00
+        paidTotal: 400.00
+        closingBalance: 100.00
+        comment: "Коригування помилки нарахування ліфта та ручне занесення оплати"
+    }) {
+        openingBalance
+        accruedTotal
+        paidTotal
+        closingBalance
+    }
+}

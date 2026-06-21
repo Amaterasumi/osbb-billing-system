@@ -1,0 +1,16 @@
+{
+  "data": {
+    "upsertApartment": {
+      "id": "77",
+      "accountNumber": "ACC-000458",
+      "number": "45",
+      "area": 62.5,
+      "primaryResident": {
+        "id": "usr_5521",
+        "lastName": "Сидоренко",
+        "firstName": "Олег",
+        "email": "oleg.sidor@gmail.com"
+      }
+    }
+  }
+}

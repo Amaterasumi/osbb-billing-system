@@ -1,0 +1,100 @@
+widget-init:
+  post:
+    summary: Ініціалізація віджета ПриватБанку
+    description: Інтеграція з API Привату для отримання первинної сесії та генерації токену віджета.
+    tags:
+      - Authentication
+    responses:
+      '200':
+        description: Токен віджета успішно згенеровано.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/auth-models.yaml#/components/schemas/WidgetInitResponse'
+      '400':
+        description: Помилка ініціалізації віджета.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/common-models.yaml#/components/schemas/ErrorResponse'
+
+complete-widget-login:
+  post:
+    summary: Завершення авторизації через віджет
+    description: Обмін токену віджета на дані ЄКБ, створення сесії в нашій системі та встановлення HttpOnly сесійної куки.
+    tags:
+      - Authentication
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/auth-models.yaml#/components/schemas/CompleteWidgetLoginRequest'
+    responses:
+      '200':
+        description: Користувача успішно авторизовано. Встановлюється сесійна кука.
+        headers:
+          Set-Cookie:
+            schema:
+              type: string
+              example: "__Host-osbb-sid=q8z2x4_secure_crypto_string_73hns8; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=86400"
+        content:
+          application/json:
+            schema:
+              $ref: '../components/auth-models.yaml#/components/schemas/AuthStatusResponse'
+      '401':
+        description: Помилка авторизації (невірний токен або користувача не знайдено в ЄКБ).
+        content:
+          application/json:
+            schema:
+              $ref: '../components/common-models.yaml#/components/schemas/ErrorResponse'
+
+bank-login:
+  post:
+    summary: Авторизація користувача з Приват24 Бізнес (SSO)
+    description: Валідація токена фрейму через бек-канал банку, мапінг профілю співробітника та встановлення HttpOnly сесійної куки.
+    tags:
+      - Authentication
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/auth-models.yaml#/components/schemas/BankLoginRequest'
+    responses:
+      '200':
+        description: Користувача успішно авторизовано через Приват24 Бізнес. Встановлюється сесійна кука.
+        headers:
+          Set-Cookie:
+            schema:
+              type: string
+              example: "__Host-osbb-sid=q8z2x4_secure_crypto_string_73hns8; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=86400"
+        content:
+          application/json:
+            schema:
+              $ref: '../components/auth-models.yaml#/components/schemas/AuthStatusResponse'
+      '401':
+        description: Невалідний SSO-токен банку або помилка мапінгу профілю.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/common-models.yaml#/components/schemas/ErrorResponse'
+
+logout:
+  post:
+    summary: Вихід із системи (Інвалідація сесії)
+    description: Видалення сесії на бекенді та очищення сесійної куки на клієнті (встановлення строку дії в минулому).
+    tags:
+      - Authentication
+    responses:
+      '200':
+        description: Успішний вихід. Кука інвалідована.
+        headers:
+          Set-Cookie:
+            schema:
+              type: string
+              example: "__Host-osbb-sid=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+        content:
+          application/json:
+            schema:
+              $ref: '../components/auth-models.yaml#/components/schemas/LogoutStatusResponse'

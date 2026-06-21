@@ -1,0 +1,24 @@
+# 📜 Отримання логу правок балансу по конкретній квартирі за місяць
+# Файл: page-billing-history-example.graphql
+
+query GetBillingBalanceHistoryInline {
+    billingBalanceHistory(apartmentId: 77, monthId: 101) {
+        id
+        monthId
+        apartmentId
+        accruedTotal
+        paidTotal
+        closingBalance
+        comment
+        createdAt
+
+        # Дані співробітника, який вніс правки
+        staff {
+            staffId
+            role
+            positionTitle
+            lastName
+            firstName
+        }
+    }
+}

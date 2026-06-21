@@ -1,0 +1,106 @@
+// ЖОРСТКИЙ ХАК ДЛЯ БАНКІВСЬКОГО NEXUS:
+// Примусово викидаємо threetenbp з classpath самого Gradle, щоб він не йшов у карантин
+buildscript {
+    configurations.classpath {
+        exclude group: 'org.threeten', module: 'threetenbp'
+    }
+}
+
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+    // 1. Плагін для генерації коду з GraphQL схем
+    id 'com.netflix.dgs.codegen' version '7.0.1'
+    // 2. Плагін для генерації REST-контролерів зі Swagger
+//    id 'org.openapi.generator' version '7.12.0'
+}
+
+group = 'com.pb.irc'
+version = '0.0.1-SNAPSHOT'
+description = 'osbb-core'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+//    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testCompileOnly 'org.projectlombok:lombok'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+    // Платформа Netflix DGS для роботи з GraphQL у Spring Boot
+    implementation platform('com.netflix.graphql.dgs:graphql-dgs-platform-dependencies:10.1.0')
+// 🌟 Основная зависимость для работы GraphQL от Netflix DGS
+//    implementation 'com.netflix.graphql.dgs:graphql-dgs-spring-boot-starter:7.3.0'
+//    implementation 'com.netflix.graphql.dgs:graphql-dgs-spring-boot-starter:8.6.1'
+    implementation 'org.springframework.boot:spring-boot-starter-graphql'
+// 2. ИСПРАВЛЕНО: Правильное имя стартера для DGS в Spring Boot 3.5
+//    implementation 'com.netflix.graphql.dgs:graphql-dgs-webmvc-spring-boot-starter'
+
+    // Валідація (потрібна для генерованих моделей)
+//    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    // 1. Для аннотаций Swagger / OpenAPI (@Schema и др.)
+//    implementation 'io.swagger.core.v3:swagger-annotations-jakarta:2.2.22'
+
+    // 2. Для валидации (@NotNull, @Size и др.)
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // 3. Библиотека Springdoc (она объединяет Jackson, Swagger и позже сама сделает тебе красивый UI по коду)
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.5'
+    // Библиотека для интеграции Logback с Elasticsearch/Kibana JSON
+    implementation 'co.elastic.logging:logback-ecs-encoder:1.5.0'
+    // 🌟 Стартер для работы с аспектами (AOP)
+    implementation 'org.springframework.boot:spring-boot-starter-aop'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// НАЛАШТУВАННЯ ШЛЯХУ GRAPHQL (додали сюди):
+generateJava {
+    schemaPaths = ["${projectDir}/src/main/resources/graphql".toString()]
+// 1. Говорим генератору писать код в ТВОЙ пакет, а не в дефолтный netflix!
+//   packageName = 'com.pb.irc.osbbcore.dto.graphql.types'
+    // Включаем рекорды и билдеры — на этой версии они точно сработают здесь!
+//    generateRecords = true
+//    generateBuilders = true
+}
+
+//dgs {
+//    // 1. Включаем генерацию лаконичных рекордов
+//    generateRecords = true
+//
+//    // 2. Включаем генерацию билдеров для них
+//    generateBuilders = true
+//
+//    // 🌟 3. Включаем генерацию интерфейсов для твоих будущих контроллеров!
+//    generateDataFetchers = true
+//}
+
+// Налаштування Swagger генератора
+//openApiGenerate {
+//    generatorName = "spring"
+//    inputSpec = "$projectDir/src/main/resources/api/openapi.yaml".toString()
+//    outputDir = "$buildDir/generated-sources/openapi".toString()
+//    apiPackage = "com.pb.irc.osbbcore.api"
+//    modelPackage = "com.pb.irc.osbbcore.api.model"
+//    configOptions = [
+//            interfaceOnly: "true", // Генерувати тільки інтерфейси, реалізацію пишемо самі
+//            useSpringBoot3: "true"
+//    ]
+//}

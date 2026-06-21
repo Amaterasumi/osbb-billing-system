@@ -1,0 +1,30 @@
+# 🏗️ Налаштування Кроку 2: Створення основного тарифу + Ініціалізація першого звітного місяця
+# Файл: page-osbb-create-tab2-example.graphql
+
+mutation ConfigureTabTwoSettings {
+
+    # 1) Створюємо базовий тариф для ОСББ (isPrimary виставиться автоматично)
+    primaryTariff: upsertTariff(input: {
+        osbbId: 15
+        name: "Утримання будинку та прибудинкової території"
+        type: BY_AREA
+        rate: 9.50
+    }) {
+        id
+        name
+        type
+        rate
+        isPrimary
+    }
+
+    # 2) Ініціалізуємо перший фінансовий місяць для старту нарахувань
+    initialMonth: initializeNewMonth(input: {
+        osbbId: 15
+        month: "2026-07"
+    }) {
+        id
+        month
+        status
+        hasAccruals
+    }
+}

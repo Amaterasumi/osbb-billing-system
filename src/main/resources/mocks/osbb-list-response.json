@@ -1,0 +1,48 @@
+{
+  "data": {
+    "osbbList": [
+      {
+        "id": "15",
+        "ekbId": 99432,
+        "name": "ОСББ 'Європейська Оселя 2026'",
+        "edrpou": "12345678",
+        "status": "EKB_LINKED",
+        "legalAddress": {
+          "id": "105",
+          "fullAddress": "м. Дніпро, вул. Європейська, буд. 12А"
+        },
+        "avatar": {
+          "id": "8841",
+          "fileUrl": "https://storage.bank.ua/osbb-files/avatar_15_sm.webp"
+        }
+      },
+      {
+        "id": null,
+        "ekbId": 77215,
+        "name": "ОСББ 'Нова Хвиля'",
+        "edrpou": null,
+        "status": "EKB_NEW",
+        "legalAddress": {
+          "id": "210",
+          "fullAddress": "м. Дніпро, пр. Дмитра Яворницького, буд. 45"
+        },
+        "avatar": null
+      },
+      {
+        "id": "18",
+        "ekbId": null,
+        "name": "ОСББ 'Затишок-2026'",
+        "edrpou": "87654321",
+        "status": "MANUAL_ENTRY",
+        "legalAddress": {
+          "id": "312",
+          "fullAddress": "м. Дніпро, вул. Робоча, буд. 150"
+        },
+        "avatar": {
+          "id": "9112",
+          "fileUrl": "https://storage.bank.ua/osbb-files/avatar_18_sm.webp"
+        }
+      }
+    ]
+  }
+}

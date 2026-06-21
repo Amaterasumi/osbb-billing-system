@@ -1,0 +1,96 @@
+{
+  "data": {
+    "osbbDetails": {
+      "id": "15",
+      "name": "ОСББ 'Європейська Оселя 2026'",
+      "legalAddress": {
+        "id": "105",
+        "fullAddress": "м. Дніпро, вул. Європейська, буд. 12А"
+      },
+      "avatar": {
+        "id": "8841",
+        "fileUrl": "https://storage.bank.ua/osbb-files/avatar_15_sm.webp"
+      }
+    },
+    "osbbList": [
+      {
+        "id": "15",
+        "name": "ОСББ 'Європейська Оселя 2026'",
+        "avatar": {
+          "id": "8841",
+          "fileUrl": "https://storage.bank.ua/osbb-files/avatar_15_sm.webp"
+        }
+      },
+      {
+        "id": "18",
+        "name": "ОСББ 'Затишок-2026'",
+        "avatar": {
+          "id": "9112",
+          "fileUrl": "https://storage.bank.ua/osbb-files/avatar_18_sm.webp"
+        }
+      }
+    ],
+    "osbbSummary": {
+      "accruedTotal": 145200.50,
+      "paidTotal": 138400.00,
+      "balanceTotal": 6800.50,
+      "areaTotal": 12450.80,
+      "areaHeatedTotal": 11900.20,
+      "apartmentsCount": 180
+    },
+    "billingMonthsList": [
+      {
+        "id": 100,
+        "month": "2026-04",
+        "status": "CLOSED",
+        "hasAccruals": true
+      },
+      {
+        "id": 101,
+        "month": "2026-05",
+        "status": "OPEN",
+        "hasAccruals": true
+      }
+    ],
+    "apartmentsList": [
+      {
+        "id": "77",
+        "number": "45",
+        "area": 62.7,
+        "accountNumber": "ACC-000458",
+        "primaryResident": {
+          "id": "usr_5521",
+          "lastName": "Сидорук",
+          "firstName": "Олег",
+          "phone": "+380661112233",
+          "email": "oleg.sidoruk@gmail.com"
+        },
+        "balances": {
+          "openingBalance": 120.00,
+          "accruedTotal": 614.46,
+          "paidTotal": 734.46,
+          "closingBalance": 0.00
+        }
+      },
+      {
+        "id": "78",
+        "number": "46",
+        "area": 45.2,
+        "accountNumber": "ACC-000459",
+        "primaryResident": {
+          "id": "usr_5522",
+          "lastName": "Іваненко",
+          "firstName": "Ганна",
+          "phone": "+380934445566",
+          "email": "anna.ivan@gmail.com"
+        },
+        "balances": {
+          "openingBalance": 450.00,
+          "accruedTotal": 442.96,
+          "paidTotal": 0.00,
+          "closingBalance": 892.96
+        }
+      }
+    ]
+  }
+}

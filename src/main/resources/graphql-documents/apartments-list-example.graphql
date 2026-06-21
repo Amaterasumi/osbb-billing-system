@@ -1,0 +1,39 @@
+# 🏢 Еталонний запит для отримання реєстру квартир з фінансами та мешканцями
+# Файл: apartments-list-example.graphql
+
+query GetApartmentsList($osbbId: Int!, $monthId: Int) {
+    # Передаємо значення відразу: osbbId = 1, periodId = 30
+    # apartmentsList(osbbId: 1, periodId: 30)
+    apartmentsList(osbbId: $osbbId, monthId:  $monthId) {
+        id
+        number
+        area
+        accountNumber
+
+        # 👤 Первинний власник особового рахунку
+        primaryResident {
+            id
+            lastName
+            firstName
+            middleName
+            phone
+            email
+        }
+
+        # 👥 Повний список людей, зареєстрованих або пов'язаних з квартирою
+        residentsList {
+            id
+            lastName
+            firstName
+            phone
+        }
+
+        # 📊 Фінансовий зріз (сальдовка) по квартирі за обраний період
+        balances {
+            openingBalance
+            accruedTotal
+            paidTotal
+            closingBalance
+        }
+    }
+}

@@ -1,0 +1,30 @@
+# 🏢 Ручне створення нової квартири разом із власником та його Email
+# Файл: apartment-create-request.graphql
+
+mutation CreateNewApartmentInline {
+    upsertApartment(input: {
+        osbbId: 15
+        accountNumber: "ACC-000458"
+        number: "45"
+        area: 62.5
+        areaHeated: 60.0
+        primaryResident: {
+            lastName: "Сидоренко"
+            firstName: "Олег"
+            middleName: "Петрович"
+            phone: "+380661112233"
+            email: "oleg.sidor@gmail.com"
+        }
+    }) {
+        id                 # <--- Чекаємо згенерований ID квартири від сервера
+        accountNumber
+        number
+        area
+        primaryResident {
+            id               # <--- Чекаємо згенерований ID жильця від сервера
+            lastName
+            firstName
+            email
+        }
+    }
+}

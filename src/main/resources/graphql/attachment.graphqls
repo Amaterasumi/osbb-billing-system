@@ -1,0 +1,58 @@
+extend type Query {
+    """
+    📁 Універсальний поліморфний список файлів та документів системи.
+    Дозволяє за один запит дістати файли для будь-якої сутності (ОСББ, Квартира, Мешканець тощо).
+    """
+    attachmentsList(
+        entityType: EntityType!,
+        entityId: Int!,
+        fileType: AttachmentFileType,
+        fileVariant: AttachmentFileVariant
+    ): [Attachment!]!
+}
+
+"""
+📁 Об'єкт опису файлу в S3 сховищі.
+"""
+type Attachment {
+    id: ID!
+    entityType: EntityType!
+    entityId: Int!
+    fileType: AttachmentFileType!
+    fileVariant: AttachmentFileVariant!
+    fileUrl: String!
+    originalName: String!
+    mimeType: String!
+    fileSizeBytes: Int!
+    sortOrder: Int!
+}
+
+"🏢 Тип сутності, до якої прив'язаний файл"
+enum EntityType {
+    RESIDENT
+    APARTMENT
+    OSBB
+    BUILDING
+}
+
+"📄 Бізнес-призначення файлу"
+enum AttachmentFileType {
+    AVATAR
+    HOUSE_PHOTO
+    PASSPORT_SCAN
+    CONTRACT
+}
+
+"🖼️ Варіант нарізки/розміру файлу (для зображень)"
+enum AttachmentFileVariant {
+    ORIGINAL
+    """
+    (Small) — крошечная иконка (например, 50х50 пикселей), которая весит всего 5 Килобайт.
+    """
+    THUMBNAIL_SM
+    THUMBNAIL_MD
+    """
+    (Large) — средняя картинка (например, 300х300 пикселей) для профиля, весом в 50 Килобайт.
+    """
+    THUMBNAIL_LG
+}

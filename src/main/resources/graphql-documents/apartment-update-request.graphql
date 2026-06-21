@@ -1,0 +1,31 @@
+# 📝 Оновлення даних існуючої квартири та Email власника (обов'язково передаємо id)
+# Файл: apartment-update-request.graphql
+
+mutation UpdateApartmentInline {
+    upsertApartment(input: {
+        id: "77" # <--- Вказуємо ID квартири для операції UPDATE
+        osbbId: 15
+        accountNumber: "ACC-000458"
+        number: "45"
+        area: 62.7 # <--- Змінили площу
+        areaHeated: 60.0
+        primaryResident: {
+            lastName: "Сидорук" # <--- Виправили прізвище
+            firstName: "Олег"
+            middleName: "Петрович"
+            phone: "+380661112233"
+            email: "oleg.sidoruk@gmail.com" # <--- Оновили email
+        }
+    }) {
+        id
+        accountNumber
+        number
+        area
+        primaryResident {
+            id
+            lastName
+            firstName
+            email # Перевіряємо, що повернувся вже оновлений email
+        }
+    }
+}

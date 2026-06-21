@@ -1,0 +1,11 @@
+{
+  "data": {
+    "upsertTariff": {
+      "id": 11,
+      "name": "Внески на капітальний ремонт (Особливий фонд)",
+      "type": "FIXED",
+      "rate": 150.00,
+      "isPrimary": false
+    }
+  }
+}

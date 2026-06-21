@@ -1,0 +1,52 @@
+# 🏢 Отримання повних даних для сторінки профілю ОСББ
+# Файл: page-osbb-profile-request.graphql
+
+query GetOsbbProfilePage($osbbId: Int!) {
+
+    # 1) Базові дані, адреса, рахунок та аватарка
+    osbbDetails(osbbId: $osbbId) {
+        id
+        name
+        edrpou
+        status
+
+        legalAddress {
+            id
+            fullAddress
+        }
+
+        # Запитуємо середній розмір аватарки для профілю
+        avatar(variant: THUMBNAIL_MD) {
+            id
+            fileUrl
+        }
+
+    }
+    # Передаємо фільтри: шукаємо тільки ACTIVE та тільки isPrimary: true
+    accountsList(osbbId: 1, status: ACTIVE, isPrimary: true) {
+        id
+        iban
+        bankMfo
+        status
+        isPrimary
+    }
+
+    # 2) Керівний склад (Голова та Бухгалтер)
+    staffList(osbbId: $osbbId) {
+        staffId
+        role
+        positionTitle
+        lastName
+        firstName
+        middleName
+        workPhone
+    }
+
+    # 3) Основний тариф ОСББ
+    tariffsList(osbbId: $osbbId, isPrimary: true) {
+        id
+        name
+        type
+        rate
+    }
+}

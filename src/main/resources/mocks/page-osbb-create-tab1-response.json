@@ -1,0 +1,23 @@
+{
+  "data": {
+    "newOsbb": {
+      "id": "15",
+      "ekbId": 99432,
+      "name": "ОСББ 'Європейська Оселя 2026'",
+      "status": "MANUAL_ENTRY"
+    },
+    "newAddress": {
+      "id": "105",
+      "fullAddress": "м. Дніпро, вул. Європейська, буд. 12А",
+      "addressCode": "UA12020010010034456"
+    },
+    "newStaff": {
+      "staffId": "42",
+      "positionTitle": "Голова правління",
+      "lastName": "Петренко",
+      "firstName": "Іван",
+      "middleName": "Іванович",
+      "status": "MANUAL_ENTRY"
+    }
+  }
+}

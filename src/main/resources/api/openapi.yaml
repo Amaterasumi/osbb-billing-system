@@ -1,0 +1,62 @@
+openapi: 3.0.3
+info:
+  title: OSBB Core REST API
+  version: 1.0.0
+servers:
+  - url: /api/v1
+
+# Підключаємо файли з ендпоінтами через $ref
+paths:
+  /auth/widget-init:
+    $ref: './paths/auth.yaml#/widget-init'
+  /auth/complete-widget-login:
+    $ref: './paths/auth.yaml#/complete-widget-login'
+  /auth/bank-login:
+    $ref: './paths/auth.yaml#/bank-login'
+  /auth/logout:
+    $ref: './paths/auth.yaml#/logout'
+
+  # Наш новий модуль роботи з файлами реєстру
+  /osbb/{osbbId}/residents/import:
+    $ref: './paths/resident-files.yaml#/importResidents'
+  /osbb/{osbbId}/residents/export:
+    $ref: './paths/resident-files.yaml#/exportResidents'
+
+  # 3. Медиа-файлы ОСББ (Новые роуты)
+  /osbb/{osbbId}/avatar:
+    # Описуємо параметр {osbbId}, який є в URL, на рівні всього шляху:
+    parameters:
+      - name: osbbId
+        in: path
+        required: true
+        schema:
+          type: string # або integer, залежно від твого типу ID
+        description: "Ідентифікатор ОСББ"
+
+    post:
+      summary: "Завантажити аватар ОСББ"
+      operationId: "uploadOsbbAvatar"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data: # Зазвичай файли завантажуються через multipart
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: "Успішно завантажено"
+          content:
+            application/json:
+              schema:
+                type: string # Або посилання на твою DTO відповіді через $ref
+
+    delete:
+      summary: "Видалити аватар ОСББ"
+      operationId: "deleteOsbbAvatar"
+      responses:
+        '204':
+          description: "Аватар успішно видалено"

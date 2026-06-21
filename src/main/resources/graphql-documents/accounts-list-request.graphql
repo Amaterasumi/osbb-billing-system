@@ -1,0 +1,13 @@
+# 💳 Запит основного активного рахунку ОСББ
+# Файл: accounts-list-filtered.graphql
+
+query GetPrimaryActiveAccounts {
+    # Передаємо фільтри: шукаємо тільки ACTIVE та тільки isPrimary: true
+    accountsList(osbbId: 1, status: ACTIVE, isPrimary: true) {
+        id
+        iban
+        bankMfo
+        status
+        isPrimary
+    }
+}

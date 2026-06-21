@@ -1,0 +1,108 @@
+extend type Query {
+    """
+    📍 Список усіх адрес, пов'язаних з ОСББ.
+    Параметр `type` дозволяє відфільтрувати та отримати, наприклад, тільки юридичну адресу.
+    """
+    addressesList(
+        osbbId: Int!,
+        addressType: OsbbAddressType # <--- Фільтр за типом адреси
+    ): [Address!]!
+
+}
+
+extend type Mutation {
+    "2) Оновлення або встановлення юридичної адреси"
+    upsertOsbbAddress(input: UpsertAddressInput!): Address!
+}
+
+"""
+Тип населеного пункту.
+"""
+enum CityType {
+    "місто (м.)"
+    CITY
+
+    "селище (смт)"
+    TOWN
+
+    "село (с.)"
+    VILLAGE
+}
+
+"""
+Тип топоніму (вулиці/проспекту).
+"""
+enum StreetType {
+    "вулиця (вул.)"
+    STREET
+
+    "проспект (пр.)"
+    AVENUE
+
+    "бульвар (б-р)"
+    BOULEVARD
+
+    "провулок (пров.)"
+    LANE
+
+    "площа (пл.)"
+    SQUARE
+}
+
+"""
+Об'єкт фізичної або юридичної адреси.
+"""
+type Address {
+    id: ID!
+    addressType: OsbbAddressType!
+    cityType: CityType!
+    cityName: String!
+    streetType: StreetType!
+    streetName: String!
+    houseNumber: String!
+
+    """
+    Повна зібрана текстова строка адреси для швидкого відображення в інтерфейсі.
+    Приклад: "м. Дніпро, вул. Поля, буд. 1"
+    """
+    fullAddress: String!
+
+    """
+    Код адреси за державним класифікатором (якщо є).
+    """
+    addressCode: String
+}
+
+"""
+🏷️ Тип призначення адреси для ОСББ.
+"""
+enum OsbbAddressType {
+    "Юридична адреса реєстрації організації"
+    LEGAL
+
+    "Адреса житлового будинку, який обслуговується цим ОСББ"
+    BUILDING
+}
+
+"""
+Спеціальний тип введення для адреси з використанням енумів типів.
+"""
+input UpsertAddressInput {
+    id: ID # Необов'язковий для створення, обов'язковий для апдейту конкретного рахунку
+    osbbId: Int!
+    "Унікальний код адреси (ID або Код об'єкта в банку/КАТЕГТГ)"
+    addressCode: String!
+    addressType: OsbbAddressType!
+    "Тип населеного пункту (CITY, TOWN, VILLAGE)"
+    cityType: CityType!
+    "Назва населеного пункту (напр: 'Дніпро')"
+    cityName: String!
+
+    "Тип топоніму/вулиці (STREET, AVENUE, BOULEVARD, LANE, SQUARE)"
+    streetType: StreetType!
+    "Назва вулиці (напр: 'Поля')"
+    streetName: String!
+
+    "Номер будинку (напр: '12' або '12А')"
+    houseNumber: String!
+}

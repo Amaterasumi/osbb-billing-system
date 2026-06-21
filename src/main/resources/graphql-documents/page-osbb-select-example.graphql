@@ -1,0 +1,31 @@
+# 🏢 Запит списку ОСББ із динамічним вибором розміру аватарки
+
+query InitOsbbSelect {
+    # 1. Отримуємо дані поточного користувача для налаштування теми та мови
+    me {
+        id
+        lastName
+        firstName
+        middleName
+        theme
+        language
+    }
+
+    osbbListWithEkb {
+        id
+        ekbId
+        name
+        status
+
+        legalAddress {
+            fullAddress
+        }
+
+        # 🎯 Просимо бекенд підтягнути через DataLoader саме малу нарізку аватарки
+        avatar(variant: THUMBNAIL_SM) {
+            id
+            fileUrl
+            fileVariant # Поверне THUMBNAIL_SM
+        }
+    }
+}

@@ -1,0 +1,15 @@
+# 👥 Отримання списку діючих співробітників ОСББ
+# Файл: staff-list-request.graphql
+
+query GetOsbbStaff {
+    staffList(osbbId: 1) {
+        staffId
+        role
+        positionTitle
+        lastName
+        firstName
+        middleName
+        workPhone
+        status
+    }
+}

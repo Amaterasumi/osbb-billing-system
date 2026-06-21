@@ -1,0 +1,11 @@
+{
+  "data": {
+    "upsertOsbbStaff": {
+      "staffId": "43",
+      "role": "ACCOUNTANT",
+      "positionTitle": "Головний бухгалтер",
+      "lastName": "Коваленко",
+      "status": "MANUAL_ENTRY"
+    }
+  }
+}

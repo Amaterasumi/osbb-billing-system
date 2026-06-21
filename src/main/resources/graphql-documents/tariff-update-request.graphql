@@ -1,0 +1,18 @@
+# 📝 Приклад документації: Оновлення існуючого тарифу
+# Файл: tariff-update-request.graphql
+
+mutation UpdateTariffRateInline {
+    upsertTariff(input: {
+        id: 10 # <--- Вказуємо конкретний ID для операції UPDATE
+        osbbId: 1
+        name: "Утримання будинку та прибудинкової території (Основний)"
+        type: BY_AREA
+        rate: 9.20 # <--- Оновлена ставка за кв.м.
+    }) {
+        id
+        name
+        type
+        rate
+        isPrimary
+    }
+}

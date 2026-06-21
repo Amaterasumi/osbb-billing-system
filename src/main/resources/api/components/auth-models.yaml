@@ -1,0 +1,63 @@
+components:
+  schemas:
+
+    # 1. Відповідь на /widget-init
+    WidgetInitResponse:
+      type: object
+      required:
+        - widget_token
+      properties:
+        widget_token:
+          type: string
+          description: Згенерований токен сесії віджета Привату
+          example: "conv_ext0936c76a4750819fe6fd9b1892237132c21466f016dEoJwUVy"
+
+    # 2. Тіло запиту на /complete-widget-login
+    CompleteWidgetLoginRequest:
+      type: object
+      required:
+        - widget_token
+      properties:
+        widget_token:
+          type: string
+          description: Токен віджета, отриманий після взаємодії з інтерфейсом банку
+          example: "conv_ext0936c76a4750819fe6fd9b1892237132c21466f016dEoJwUVy"
+
+    # 3. Тіло запиту на /bank-login (Приват24 бізнес)
+    BankLoginRequest:
+      type: object
+      required:
+        - sso_token
+        - bank_system_source
+      properties:
+        sso_token:
+          type: string
+          description: Токен фрейму, який передається з кабінету Приват24 Бізнес
+          example: "99fa78bc661d4a90f882b"
+        bank_system_source:
+          type: string
+          enum: [PRIVAT24_WEB, PRIVAT24_MOBILE]
+          description: Джерело запиту (веб-версія чи мобільний додаток)
+          example: "PRIVAT24_WEB"
+
+    # 4. Універсальна відповідь про статус авторизації (для успішного логіну)
+    AuthStatusResponse:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum: [AUTHORIZED]
+          example: "AUTHORIZED"
+
+    # 5. Відповідь при логауті
+    LogoutStatusResponse:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum: [LOGGED_OUT]
+          example: "LOGGED_OUT"

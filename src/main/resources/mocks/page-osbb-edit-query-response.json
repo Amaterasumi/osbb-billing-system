@@ -1,0 +1,55 @@
+{
+  "data": {
+    "osbbDetails": {
+      "id": "15",
+      "name": "ОСББ 'Європейська Оселя 2026'",
+      "edrpou": "12345678",
+      "status": "EKB_LINKED",
+      "legalAddress": {
+        "id": "105",
+        "fullAddress": "м. Дніпро, вул. Європейська, буд. 12А"
+      },
+      "avatar": {
+        "id": "8843",
+        "fileUrl": "https://storage.bank.ua/osbb-files/avatar_15_md.webp"
+      }
+    },
+    "accountsList": [
+      {
+        "id": "201",
+        "iban": "UA42300001000002600123456789",
+        "bankMfo": "300001",
+        "status": "ACTIVE",
+        "isPrimary": true
+      }
+    ],
+    "staffList": [
+      {
+        "staffId": "42",
+        "role": "CHAIRMAN",
+        "positionTitle": "Голова правління",
+        "lastName": "Петренко",
+        "firstName": "Іван",
+        "middleName": "Іванович",
+        "workPhone": "+380501234567"
+      },
+      {
+        "staffId": "43",
+        "role": "ACCOUNTANT",
+        "positionTitle": "Головний бухгалтер",
+        "lastName": "Коваленко",
+        "firstName": "Марія",
+        "middleName": "Миколаївна",
+        "workPhone": "+380679998877"
+      }
+    ],
+    "tariffsList": [
+      {
+        "id": 10,
+        "name": "Утримання будинку та прибудинкової території",
+        "type": "BY_AREA",
+        "rate": 9.50
+      }
+    ]
+  }
+}

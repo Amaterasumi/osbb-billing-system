@@ -1,0 +1,26 @@
+//pluginManagement {
+//    repositories {
+//        mavenCentral()       // Позволяет Gradle искать плагины в главном мировом репозитории Maven
+//        gradlePluginPortal() // Стандартный репозиторий плагинов Gradle
+//        maven { url 'https://repo.spring.io/release' } // Официальный репозиторий релизов Spring
+//    }
+//}
+
+pluginManagement {
+    repositories {
+        maven {
+//            setUrl("https://nexus.privatbank.ua/repository/maven-public/")
+            setUrl("https://repo.spring.io/release")
+        }
+        gradlePluginPortal()
+    }
+}
+rootProject.name = 'osbb-core'
+
+//pluginManagement {
+//    repositories {
+//        maven {
+//            setUrl("https://nexus.privatbank.ua/repository/maven-public/")
+//        }
+//    }
+//}

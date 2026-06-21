@@ -1,0 +1,12 @@
+# 🏷️ Отримання списку тарифів ОСББ (тільки основний)
+# Файл: tariffs-list-primary-request.graphql
+
+query GetPrimaryTariffs {
+    tariffsList(osbbId: 1, isPrimary: true) {
+        id
+        name
+        type
+        rate
+        isPrimary
+    }
+}

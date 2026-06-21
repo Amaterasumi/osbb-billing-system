@@ -1,0 +1,20 @@
+{
+  "data": {
+    "billingMonthsList": [
+      {
+        "id": "102",
+        "month": "2026-07",
+        "status": "OPEN",
+        "hasAccruals": false,
+        "closedAt": null
+      },
+      {
+        "id": "101",
+        "month": "2026-06",
+        "status": "CLOSED",
+        "hasAccruals": true,
+        "closedAt": "2026-06-30T21:00:00Z"
+      }
+    ]
+  }
+}

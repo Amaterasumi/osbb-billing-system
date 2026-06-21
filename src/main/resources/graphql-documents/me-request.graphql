@@ -1,0 +1,13 @@
+# 👤 Запит профілю поточного користувача та його персональних налаштувань
+# Викликається на найпершому екрані під час ініціалізації додатку
+query {
+    me {
+        id
+        lastName
+        firstName
+        middleName
+        theme
+        language
+        tablePreferences
+    }
+}

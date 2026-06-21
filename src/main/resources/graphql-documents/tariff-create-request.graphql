@@ -1,0 +1,17 @@
+# ➕ Приклад документації: Створення нового тарифного плану
+# Файл: tariff-create-request.graphql
+
+mutation CreateNewTariffInline {
+    upsertTariff(input: {
+        osbbId: 1
+        name: "Внески на капітальний ремонт (Особливий фонд)"
+        type: FIXED
+        rate: 150.00
+    }) {
+        id
+        name
+        type
+        rate
+        isPrimary # Перевіряємо автоматичний прапорець від сервера (поверне false)
+    }
+}

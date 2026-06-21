@@ -1,0 +1,13 @@
+{
+  "data": {
+    "accountsList": [
+      {
+        "id": "440",
+        "iban": "UA123456789012345678901234567",
+        "bankMfo": "305299",
+        "status": "ACTIVE",
+        "isPrimary": true
+      }
+    ]
+  }
+}

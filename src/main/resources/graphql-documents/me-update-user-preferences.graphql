@@ -1,0 +1,17 @@
+# ⚙️ Оновлення налаштувань колонок таблиці (Inline параметри для моків)
+# Файл: update-preferences-inline-example.graphql
+
+mutation UpdateTablePreferencesInline {
+    updateUserPreferences(
+        tablePreferences: "{\"apartments_cabinet\":{\"primaryResidentName\":true,\"primaryResidentPhone\":true,\"additionalResidents\":false,\"apartmentArea\":true,\"ownershipShare\":true,\"ownershipDocument\":true,\"accrualsTotal\":true}}"
+        theme: "light"
+        language: "uk"
+    ) {
+        id
+        lastName
+        firstName
+        theme
+        language
+        tablePreferences
+    }
+}

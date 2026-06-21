@@ -1,0 +1,14 @@
+# 📅 Ініціалізація нового звітного місяця (серпень 2026)
+# Файл: billing-month-initialize-request.graphql
+
+mutation StartNewBillingMonth {
+    initializeNewMonth(input: {
+        osbbId: 1
+        month: "2026-08"
+    }) {
+        id
+        month
+        status       # Поверне OPEN
+        hasAccruals  # Поверне false
+    }
+}

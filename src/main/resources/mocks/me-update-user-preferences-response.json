@@ -1,0 +1,12 @@
+{
+  "data": {
+    "updateUserPreferences": {
+      "id": 42,
+      "lastName": "Петренко",
+      "firstName": "Іван",
+      "theme": "light",
+      "language": "uk",
+      "tablePreferences": "{\"apartments_cabinet\":{\"primaryResidentName\":true,\"primaryResidentPhone\":true,\"additionalResidents\":false,\"apartmentArea\":true,\"ownershipShare\":true,\"ownershipDocument\":true,\"accrualsTotal\":true}}"
+    }
+  }
+}

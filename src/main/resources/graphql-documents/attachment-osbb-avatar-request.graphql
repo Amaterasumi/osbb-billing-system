@@ -1,0 +1,17 @@
+# 🖼️ Отримання маленької аватарки для конкретного ОСББ
+# Файл: attachment-osbb-avatar-request.graphql
+
+query GetOsbbSmallAvatar {
+    attachmentsList(
+        entityType: OSBB
+        entityId: 1
+        fileType: AVATAR
+        fileVariant: THUMBNAIL_SM
+    ) {
+        id
+        fileUrl
+        originalName
+        mimeType
+        fileSizeBytes
+    }
+}

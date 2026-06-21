@@ -1,0 +1,11 @@
+{
+  "data": {
+    "upsertOsbbAccount": {
+      "id": "551",
+      "iban": "UA893052990000026001234567890",
+      "bankMfo": "305299",
+      "status": "ACTIVE",
+      "isPrimary": true
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "data": {
+    "primaryTariff": {
+      "id": 10,
+      "name": "Утримання будинку та прибудинкової території",
+      "type": "BY_AREA",
+      "rate": 9.50,
+      "isPrimary": true
+    },
+    "initialMonth": {
+      "id": "101",
+      "month": "2026-07",
+      "status": "OPEN",
+      "hasAccruals": false
+    }
+  }
+}

@@ -1,0 +1,37 @@
+components:
+  schemas:
+
+    # 1. Ответ при успешной загрузке аватарки (200 OK)
+    AvatarUploadSuccessResponse:
+      type: object
+      required:
+        - status
+        - avatar_url
+        - updated_at
+      properties:
+        status:
+          type: string
+          example: "SUCCESS"
+        avatar_url:
+          type: string
+          description: Прямая публичная ссылка на загруженный файл в S3 хранилище
+          example: "https://s3.storage.com/logos/osbb_105.png"
+        updated_at:
+          type: string
+          format: date-time
+          description: Время обновления логотипы на сервере
+          example: "2026-06-04T15:20:00Z"
+
+    # 2. Ответ при успешном удалении аватарки (200 OK)
+    AvatarDeleteSuccessResponse:
+      type: object
+      required:
+        - status
+        - message
+      properties:
+        status:
+          type: string
+          example: "DELETED"
+        message:
+          type: string
+          example: "Логотип ОСББ успешно удален. Профиль переведен на дефолтное изображение."

@@ -1,0 +1,10 @@
+{
+  "data": {
+    "upsertOsbbAddress": {
+      "id": "101",
+      "fullAddress": "м. Дніпро, вул. Європейська, буд. 12А",
+      "addressCode": "UA12020010010034456",
+      "addressType": "LEGAL"
+    }
+  }
+}

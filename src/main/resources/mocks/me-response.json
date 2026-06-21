@@ -1,0 +1,11 @@
+{
+  "data": {
+    "me": {
+      "id": 777,
+      "fullName": "Коваленко Сергій Петрович",
+      "theme": "dark",
+      "language": "uk",
+      "tablePreferences": "{\"osbbTable\":{\"visibleColumns\":[\"id\",\"name\",\"status\",\"legalAddress\"],\"pageSize\":10,\"sortBy\":\"name\",\"sortDirection\":\"ASC\"}}"
+    }
+  }
+}

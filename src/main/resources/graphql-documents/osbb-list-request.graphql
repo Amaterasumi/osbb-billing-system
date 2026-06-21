@@ -1,0 +1,24 @@
+# 🏢 Отримання переліку усіх ОСББ користувача
+# Файл: osbb-list-example.graphql
+
+query GetOsbbListInline {
+    osbbList {
+        id
+        ekbId
+        name
+        edrpou
+        status
+
+        # Юридична адреса кожного ОСББ
+        legalAddress {
+            id
+            fullAddress
+        }
+
+        # Запитуємо маленький розмір аватарки для списків/меню
+        avatar(variant: THUMBNAIL_SM) {
+            id
+            fileUrl
+        }
+    }
+}

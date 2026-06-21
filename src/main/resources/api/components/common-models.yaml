@@ -1,0 +1,36 @@
+components:
+  schemas:
+
+    # Універсальний контейнер помилки для ВСІХ методів нашої системи
+    ErrorResponse:
+      type: object
+      required:
+        - error_group
+        - error_code
+        - message
+      properties:
+
+        error_group:
+          type: string
+          enum:
+            - AUTH_ERROR
+            - VALIDATION_ERROR
+            - BUSINESS_ERROR
+            - EXTERNAL_SERVICE_ERROR
+            - SYSTEM_ERROR
+          description: Верхньорівнева група помилки для визначення логіки поведінки фронтенду.
+          example: "VALIDATION_ERROR"
+
+        error_code:
+          type: string
+          description: |
+            Унікальний стійкий код конкретної помилки. 
+            Використовується фронтендом як КЛЮЧ для локалізації (перекладу) тексту користувачу.
+          example: "INVALID_PHONE_FORMAT"
+
+        message:
+          type: string
+          description: |
+            Технічний опис помилки мовою розробника. 
+            Призначений виключно для логування та дебагу. Фронтенд НЕ повинен виводити це поле кінцевому користувачу!
+          example: "Field 'phone' must match pattern +380XXXXXXXXX. Provided value: 050123"

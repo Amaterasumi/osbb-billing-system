@@ -1,0 +1,34 @@
+{
+  "data": {
+    "billingAccrualsDetails": [
+      {
+        "id": "5001",
+        "volume": 42.4,
+        "unit": "м²",
+        "calculatedAmount": 60.21,
+        "finalAmount": 60.21,
+        "isManualCorrected": false,
+        "tariff": {
+          "id": 10,
+          "name": "Утримання будинку",
+          "type": "BY_AREA",
+          "rate": 1.42
+        }
+      },
+      {
+        "id": "5002",
+        "volume": 1.0,
+        "unit": "кв",
+        "calculatedAmount": 100.00,
+        "finalAmount": 100.00,
+        "isManualCorrected": false,
+        "tariff": {
+          "id": 11,
+          "name": "Охорона",
+          "type": "FIXED",
+          "rate": 100.00
+        }
+      }
+    ]
+  }
+}

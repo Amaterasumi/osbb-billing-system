@@ -1,0 +1,63 @@
+components:
+  schemas:
+
+    # 1. Звіт про успішний імпорт (200 OK) — залишається без змін
+    ResidentImportSuccessResponse:
+      type: object
+      required:
+        - status
+        - total_rows_processed
+        - created_apartments_count
+        - created_residents_count
+      properties:
+        status:
+          type: string
+          example: "SUCCESS"
+        total_rows_processed:
+          type: integer
+          example: 142
+        created_apartments_count:
+          type: integer
+          example: 85
+        created_residents_count:
+          type: integer
+          example: 135
+
+    # 2. РАСШИРЕННАЯ ОШИБКА ИМПОРТА (400 Bad Request)
+    # Используем allOf, чтобы соединить общую ошибку и специфичные поля Excel
+    ResidentImportErrorResponse:
+      allOf:
+        # Шаг 1: Наследуем базовую структуру (error_group, error_code, message)
+        - $ref: './common-models.yaml#/components/schemas/ErrorResponse'
+
+        # Шаг 2: Добавляем к ней уникальное поле со списком ошибок в строках
+        - type: object
+          required:
+            - errors
+          properties:
+            errors:
+              type: array
+              description: Список конкретных ошибок валидации по строкам и колонкам Excel
+              items:
+                $ref: '#/components/schemas/ExcelRowValidationError'
+
+    # 3. Структура одной ошибки в конкретной ячейке Excel (вспомогательный объект)
+    ExcelRowValidationError:
+      type: object
+      required:
+        - row_number
+        - column_name
+        - error_message
+      properties:
+        row_number:
+          type: integer
+          description: Номер строки в Excel-файле
+          example: 42
+        column_name:
+          type: string
+          description: Название или буква колонки, где данные невалидны
+          example: "Номер телефона"
+        error_message:
+          type: string
+          description: Текст технической ошибки (для логов бэкенда/дебага)
+          example: "Phone number validation failed. Value is empty."

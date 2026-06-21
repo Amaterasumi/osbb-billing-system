@@ -1,0 +1,12 @@
+# 📅 Отримання історії білінгових місяців ОСББ
+# Файл: billing-months-list-request.graphql
+
+query GetOsbbBillingMonths {
+    billingMonthsList(osbbId: 1) {
+        id
+        month
+        status
+        hasAccruals
+        closedAt
+    }
+}

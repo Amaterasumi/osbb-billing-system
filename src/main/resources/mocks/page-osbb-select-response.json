@@ -1,0 +1,35 @@
+{
+  "data": {
+    "me": {
+      "id": "usr_9921",
+      "fullName": "Коваленко Сергій Петрович",
+      "theme": "LIGHT",
+      "language": "UK"
+    },
+    "osbbListWithEkb": [
+      {
+        "id": null,
+        "ekbId": 1001,
+        "name": "ОСББ 'Європейський Квартал'",
+        "status": "EKB_NEW",
+        "legalAddress": {
+          "fullAddress": "м. Дніпро, вул. Європейська, буд. 12А"
+        },
+        "avatar": {
+          "id": "8842",
+          "fileUrl": "https://storage.bank.ua/osbb-files/avatar_1_sm.webp"
+        }
+      },
+      {
+        "id": "2",
+        "ekbId": null,
+        "name": "ОСББ 'Добробут-2026'",
+        "status": "MANUAL_ENTRY",
+        "legalAddress": {
+          "fullAddress": "м. Дніпро, пр. Дмитра Яворницького, буд. 45"
+        },
+        "avatar": null
+      }
+    ]
+  }
+}

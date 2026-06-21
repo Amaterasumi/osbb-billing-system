@@ -1,0 +1,68 @@
+extend type Query {
+    # --- ДОМЕН ПЕРСОНАЛУ ---
+    "👥 Список співробітників та керівництва ОСББ"
+    staffList(osbbId: Int!): [OsbbStaff!]!
+}
+
+extend type Mutation {
+    """
+    💼 Створення або оновлення співробітника/керівника (Upsert).
+    Якщо id відсутній — створюється новий запис.
+    """
+    upsertOsbbStaff(input: UpsertStaffInput!): OsbbStaff!
+}
+
+"""
+🔗 Джерело походження та статус верифікації даних співробітника.
+"""
+enum StaffStatus {
+    "Дані заведені користувачем вручную в кабінеті"
+    MANUAL_ENTRY
+
+    "Дані підтверджені та синхронізовані з Єдиним кабінетом банку (ЕКБ)"
+    EKB_LINKED
+}
+"""
+💼 Посадова особа / Співробітник ОСББ
+"""
+type OsbbStaff {
+    staffId: ID!
+    role: StaffRole!            # Код ролі по ЕКБ
+    positionTitle: String!   # Назва посади (напр., 'Голова правління')
+    lastName: String!
+    firstName: String!
+    middleName: String
+    workPhone: String
+    status: StaffStatus!          # MANUAL_ENTRY, EKB_LINKED
+}
+
+"""
+📋 Коди ролей співробітників згідно з класифікатором ЕКБ.
+"""
+enum StaffRole {
+    "0200200 — Директор / Голова правління ОСББ"
+    CHAIRMAN
+
+    "0200300 — Бухгалтер"
+    ACCOUNTANT
+
+    "0200100 — Довірений не завірений нотаріально підписант"
+    TRUSTED_SIGNATORY
+
+    "0201200 — Довірений завірений нотаріально підписант"
+    NOTARIZED_SIGNATORY
+}
+
+"""
+📥 Вхідні дані для створення/оновлення співробітника.
+"""
+input UpsertStaffInput {
+    id: ID
+    osbbId: Int!
+    role: StaffRole!
+    positionTitle: String!
+    lastName: String!
+    firstName: String!
+    middleName: String
+    workPhone: String
+}

@@ -1,0 +1,72 @@
+importResidents:
+  post:
+    summary: Імпорт мешканців з Excel-файлу (Все або нічого)
+    description: Приймає жорсткий Excel-шаблон. Парсить його через Apache POI, валідує кожен рядок. Створює приміщення, мешканців та зв'язки в межах однієї транзакції. При будь-якій помилці робить повний ROLLBACK.
+    tags:
+      - Resident Files
+    parameters:
+      - name: osbbId
+        in: path
+        required: true
+        description: ID ОСББ, в яке імпортується реєстр
+        schema:
+          type: integer
+    requestBody:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            type: object
+            required:
+              - file
+            properties:
+              file:
+                type: string
+                format: binary
+                description: Файл Excel (.xlsx) із реєстром мешканців
+    responses:
+      '200':
+        description: Успішний імпорт. Всі дані записані в базу.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/resident-files-models.yaml#/components/schemas/ResidentImportSuccessResponse'
+      '400':
+        description: Помилка валідації даних усередині файлу (транзакцію скасовано).
+        content:
+          application/json:
+            schema:
+              $ref: '../components/resident-files-models.yaml#/components/schemas/ResidentImportErrorResponse'
+
+exportResidents:
+  get:
+    summary: Експорт реєстру мешканців в Excel
+    description: Вичитує з бази даних усіх мешканців цього ОСББ разом із номерами приміщень, формує красиву Excel-таблицю на льоту й віддає як файл.
+    tags:
+      - Resident Files
+    parameters:
+      - name: osbbId
+        in: path
+        required: true
+        description: ID ОСББ, реєстр якого потрібно завантажити
+        schema:
+          type: integer
+      - name: search
+        in: query
+        required: false
+        description: Опціональний фільтр для пошуку за ПІБ або номером квартири
+        schema:
+          type: string
+    responses:
+      '200':
+        description: Успішно сформований файл Excel.
+        headers:
+          Content-Disposition:
+            schema:
+              type: string
+              example: "attachment; filename=\"residents_report_105.xlsx\""
+        content:
+          application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+            schema:
+              type: string
+              format: binary

@@ -1,0 +1,95 @@
+extend type Query {
+    """
+    📜 Получение хронологической истории ручных правок и изменений баланса для конкретной квартиры за месяц.
+    Возвращает массив снапшотов, отсортированных от новых к старым.
+    """
+    billingBalanceHistory(
+        apartmentId: Int!
+        monthId: Int!
+    ): [BillingBalanceEdit!]!
+    """
+    📊 Отримання детального списку нарахувань по послугах (тарифах) для квартири за конкретний місяць.
+    """
+    billingAccrualsDetails(
+        apartmentId: Int!
+        monthId: Int!
+    ): [BillingAccrual!]!
+}
+
+extend type Mutation {
+    """
+    ✍️ Редактирование финансового баланса квартиры.
+    Метод обновляет агрегирующую таблицу `billing_balances` и автоматически создает запись в логе `billing_balance_edits`.
+    """
+    updateBillingBalance(
+        input: UpdateBillingBalanceInput!
+    ): ApartmentBalances!
+}
+
+"""
+📋 Тип, описывающий одну запись в журнале правок баланса
+"""
+type BillingBalanceEdit {
+    id: ID!
+    monthId: Int!
+    apartmentId: Int!
+
+    "Сотрудник, который внес изменения (null, если операция была системной/автоматической)"
+    staff: OsbbStaff
+
+    "Новые показатели после фиксации правки"
+    accruedTotal: Float!
+    paidTotal: Float!
+    closingBalance: Float!
+
+    "Обязательное текстовое обоснование/комментарий бухгалтера"
+    comment: String!
+
+    "Дата и время совершения операции"
+    createdAt: String!
+}
+
+"""
+📥 Входные данные для модального окна редактирования счета
+"""
+input UpdateBillingBalanceInput {
+    apartmentId: Int!
+    monthId: Int!
+
+    "Новая итоговая сумма начислений за месяц"
+    accruedTotal: Float!
+
+    "Новая итоговая сумма внесенных оплат за месяц"
+    paidTotal: Float!
+    closingBalance: Float!
+
+    "Обязательный комментарий — причина ручного вмешательства в баланс"
+    comment: String!
+}
+
+"""
+🏷️ Тип, що описує нарахування за конкретну послугу/тариф
+"""
+type BillingAccrual {
+    id: ID!
+    monthId: Int!
+    apartmentId: Int!
+
+    "Розрахунковий об'єм (площа квартири, кількість мешканців або 1 для фіксованого)"
+    volume: Float!
+
+    "Одиниці виміру (м², чол., кв тощо) залежно від типу тарифу"
+    unit: String!
+
+    "Сума, яку автоматично порахувала система на основі об'єму та ставки"
+    calculatedAmount: Float!
+
+    "Фінальна сума до сплати (після можливих ручних правок бухгалтера)"
+    finalAmount: Float!
+
+    "Маркер: чи змінювалася ця послуга вручну через адмінку"
+    isManualCorrected: Boolean!
+
+    "Об'єкт тарифу/послуги, за яку знято кошти"
+    tariff: Tariff!
+}

@@ -1,0 +1,9 @@
+{
+  "data": {
+    "upsertOsbbStaff": {
+      "staffId": "42",
+      "workPhone": "+380507777777",
+      "status": "EKB_LINKED"
+    }
+  }
+}

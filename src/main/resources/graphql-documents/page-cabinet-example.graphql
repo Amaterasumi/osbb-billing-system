@@ -1,0 +1,72 @@
+# 🏢 Головна сторінка кабінету ОСББ (Первинне завантаження з Inline параметрами)
+# Файл: page-cabinet-example.graphql
+
+query GetCabinetDashboardPageInline {
+
+    # 1) Деталі вибраного ОСББ для шапки
+    osbbDetails(osbbId: 15) {
+        id
+        name
+        legalAddress {
+            id
+            fullAddress
+        }
+        avatar(variant: THUMBNAIL_SM) {
+            id
+            fileUrl
+        }
+    }
+
+    # 2) Список усіх ОСББ користувача (для перемикача компаній у меню)
+    osbbList {
+        id
+        name
+        avatar(variant: THUMBNAIL_SM) {
+            id
+            fileUrl
+        }
+    }
+
+    # 3) Оновлена фінансова та технічна аналітика по ОСББ за вказаний місяць (id: 101)
+    osbbSummary(osbbId: 15) {
+        accruedTotal
+        paidTotal
+        balanceTotal
+        areaTotal
+        areaHeatedTotal
+        apartmentsCount
+    }
+
+    # 4) Список місяців для випадаючого списку (селектора періодів)
+    billingMonthsList(osbbId: 15) {
+        id
+        month
+        status
+        hasAccruals
+    }
+
+    # 5) Пагінований список квартир із балансами за вибраний місяць (monthId: 101)
+    apartmentsList(osbbId: 15, monthId: 101, page: 1, perPage: 25) {
+        id
+        number
+        area
+        accountNumber
+
+        # Первинний власник для таблиці
+        primaryResident {
+            id
+            lastName
+            firstName
+            phone
+            email
+        }
+
+        # Фінансові показники квартири за конкретний місяць
+        balances {
+            openingBalance
+            accruedTotal
+            paidTotal
+            closingBalance
+        }
+    }
+}

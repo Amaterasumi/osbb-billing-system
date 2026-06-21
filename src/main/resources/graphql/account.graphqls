@@ -1,0 +1,48 @@
+extend type Query {
+    """
+    💳 Список усіх розрахункових рахунків ОСББ (IBAN).
+    Параметри `status` та `isPrimary` дозволяють гнучко фільтрувати рахунки на стороні сервера.
+    """
+    accountsList(
+        osbbId: Int!,
+        status: AccountStatus,    # <--- Фільтр за енамом статусу
+        isPrimary: Boolean        # <--- Фільтр за ознакою основного рахунку
+    ): [OsbbAccount!]!
+}
+
+extend type Mutation {
+    "3) Оновлення або створення розрахункового рахунку (Upsert)"
+    upsertOsbbAccount(input: UpsertAccountInput!): OsbbAccount!
+}
+
+input UpsertAccountInput {
+    id: ID # Необов'язковий для створення, обов'язковий для апдейту конкретного рахунку
+    osbbId: Int!
+    iban: String!
+    bankMfo: String!
+    isPrimary: Boolean!
+}
+
+"""
+💳 Рахунок ОСББ (IBAN)
+"""
+type OsbbAccount {
+    id: ID!
+    iban: String!
+    bankMfo: String!
+    status: AccountStatus!          # ACTIVE, INACTIVE, SUSPENDED
+    isPrimary: Boolean!      # Флаг основного рахунку
+}
+"""
+📊 Статус розрахункового рахунку ОСББ.
+"""
+enum AccountStatus {
+    "Рахунок активний, по ньому ведуться нарахування та приймаються платежі"
+    ACTIVE
+
+    "Рахунок закритий (архівний), операції по ньому припинені"
+    INACTIVE
+
+    "Рахунок тимчасово заблокований або призупинений"
+    SUSPENDED
+}

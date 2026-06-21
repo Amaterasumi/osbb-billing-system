@@ -1,0 +1,20 @@
+# 💼 Додавання нового бухгалтера вручну через форму
+# Файл: staff-create-request.graphql
+
+mutation CreateStaffAccountant {
+    upsertOsbbStaff(input: {
+        osbbId: 1
+        role: ACCOUNTANT
+        positionTitle: "Головний бухгалтер"
+        lastName: "Коваленко"
+        firstName: "Марія"
+        middleName: "Миколаївна"
+        workPhone: "+380679998877"
+    }) {
+        staffId
+        role
+        positionTitle
+        lastName
+        status # Очікуємо MANUAL_ENTRY за замовчуванням
+    }
+}

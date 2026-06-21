@@ -1,0 +1,19 @@
+# 💼 Оновлення даних існуючого співробітника (обов'язково передаємо id)
+# Файл: staff-update-request.graphql
+
+mutation UpdateStaffChairman {
+    upsertOsbbStaff(input: {
+        id: "42" # <--- Ідентифікатор запису для UPDATE
+        osbbId: 1
+        role: CHAIRMAN
+        positionTitle: "Голова правління"
+        lastName: "Петренко"
+        firstName: "Іван"
+        middleName: "Іванович"
+        workPhone: "+380507777777" # <--- Новий номер телефону
+    }) {
+        staffId
+        workPhone
+        status # Перевіряємо, що статус походження (напр. EKB_LINKED) не затерся
+    }
+}

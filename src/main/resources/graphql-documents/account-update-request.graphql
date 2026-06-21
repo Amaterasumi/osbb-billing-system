@@ -1,0 +1,17 @@
+# 💳 Мутація оновлення існуючого рахунку (id передається)
+# Файл: account-update-example.graphql
+
+mutation UpdateExistingOsbbAccount {
+    upsertOsbbAccount(input: {
+        id: "551" # <--- Вказуємо, який саме рахунок ми оновлюємо
+        osbbId: 1
+        iban: "UA893052990000026001234567890"
+        bankMfo: "305299"
+        isPrimary: false # <--- Змінюємо прапорець на false
+    }) {
+        id
+        iban
+        status
+        isPrimary # <--- Перевіряємо, чи застосувалися зміни
+    }
+}

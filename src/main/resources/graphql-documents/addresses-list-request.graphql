@@ -1,0 +1,16 @@
+# 📍 Запит юридичної адреси ОСББ
+# Файл: addresses-list-legal.graphql
+
+query GetOsbbLegalAddress {
+    # Передаємо фільтр LEGAL для точкової вибірки
+    addressesList(osbbId: 1, addressType: LEGAL) {
+        id
+        addressType
+        cityType
+        cityName
+        streetType
+        streetName
+        houseNumber
+        fullAddress
+    }
+}

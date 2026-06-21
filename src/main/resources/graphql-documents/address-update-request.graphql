@@ -1,0 +1,21 @@
+# 📍 Оновлення (виправлення) існуючої адреси ОСББ
+# Файл: address-update-request.graphql
+
+mutation UpdateOsbbAddress {
+    upsertOsbbAddress(input: {
+        id: "101" # <--- Точково оновлюємо конкретний запис
+        osbbId: 1
+        addressType: LEGAL
+        addressCode: "UA12020010010034456"
+        cityType: CITY
+        cityName: "Дніпро"
+        streetType: STREET
+        streetName: "Європейська"
+        houseNumber: "12Б" # <--- Виправили літеру будинку
+    }) {
+        id
+        fullAddress # <--- Бекенд поверне вже оновлений рядок
+        addressCode
+        addressType
+    }
+}

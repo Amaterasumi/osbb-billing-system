@@ -1,0 +1,10 @@
+{
+  "data": {
+    "updateBillingBalance": {
+      "openingBalance": 0.00,
+      "accruedTotal": 500.00,
+      "paidTotal": 400.00,
+      "closingBalance": 100.00
+    }
+  }
+}

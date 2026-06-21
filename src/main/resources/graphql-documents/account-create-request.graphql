@@ -1,0 +1,17 @@
+# 💳 Мутація створення нового розрахункового рахунку (id не передається)
+# Файл: account-create-example.graphql
+
+mutation CreateNewOsbbAccount {
+    upsertOsbbAccount(input: {
+        osbbId: 1
+        iban: "UA893052990000026001234567890"
+        bankMfo: "305299"
+        isPrimary: true
+    }) {
+        id         # <--- Обов'язково запитуємо згенерований сервером ID
+        iban
+        bankMfo
+        status     # <--- Перевіряємо статус за замовчуванням
+        isPrimary
+    }
+}

@@ -1,0 +1,34 @@
+{
+  "data": {
+    "billingBalanceHistory": [
+      {
+        "id": "1002",
+        "monthId": 101,
+        "apartmentId": 77,
+        "accruedTotal": 500.00,
+        "paidTotal": 400.00,
+        "closingBalance": 100.00,
+        "comment": "Коригування помилки нарахування ліфта та ручне занесення оплати",
+        "createdAt": "2026-06-21T23:15:00Z",
+        "staff": {
+          "staffId": "42",
+          "role": "CHAIRMAN",
+          "positionTitle": "Голова правління",
+          "lastName": "Петренко",
+          "firstName": "Іван"
+        }
+      },
+      {
+        "id": "1001",
+        "monthId": 101,
+        "apartmentId": 77,
+        "accruedTotal": 600.00,
+        "paidTotal": 0.00,
+        "closingBalance": 600.00,
+        "comment": "Автоматичний запуск розрахунку періоду системою",
+        "createdAt": "2026-06-01T00:00:05Z",
+        "staff": null
+      }
+    ]
+  }
+}

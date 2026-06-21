@@ -1,0 +1,87 @@
+# Расширяем Query и Mutation специфичными для ОСББ методами
+extend type Query {
+    """
+    🏢 1. ЛЕГКИЙ КЕЙС (Тільки наша БД):
+    Швидкий список ОСББ для кабінету. Бере дані виключно з нашої локальної бази.
+    Жодних мережевих запитів до ЕКБ.
+    """
+    osbbList: [Osbb!]!
+
+    """
+    🔄 2. КОМПЛЕКСНИЙ КЕЙС (Наша БД + ЕКБ):
+    Пошук та синхронізація ОСББ за кодом ЄДРПОУ.
+    Бере дані з нашої БД і ОДНОЧАСНО запитує центральний ЕКБ банку для звірки та оновлення статусів.
+    """
+    osbbListWithEkb: [Osbb!]!
+
+    osbbDetails(osbbId: Int!): Osbb!
+    "3) Фінансова та технічна статистика ОСББ за вказаний місяць"
+    osbbSummary(osbbId: Int!): OsbbSummary!
+}
+
+
+extend type Mutation {
+    "1) Оновлення базових даних ОСББ (назва, ЄДРПОУ)"
+    upsertOsbbDetails(input: UpsertOsbbDetailsInput!): Osbb!
+}
+
+"""
+Статуси організації ОСББ в нашій системі.
+Enum гарантує, що статус може бути виключно одним із цих чотирьох варіантів.
+"""
+enum OsbbStatus {
+    """Отримано з ЕКБ немає у нас в БД"""
+    EKB_NEW
+
+    """Створено головою повністю вручную, без зв'язку з банком"""
+    MANUAL_ENTRY
+
+    """Успішно активовано у нас та пов'язано з ЕКБ"""
+    EKB_LINKED
+
+    """Договір підписано, доступний повний фінансовий функціонал"""
+    CONTRACT_SIGNED
+}
+
+"""
+Об'єкт компанії ОСББ.
+Він описує, які саме поля ми можемо прочитати про кожне ОСББ.
+"""
+type Osbb {
+    id: ID                 # Без !, тому що може бути null для ОСББ з ЕКБ - EKB_NEW
+    ekbId: Int         # Без !, тому що може бути null для ОСББ - MANUAL_ENTRY
+    name: String!
+    edrpou: String         # Без !, тому що може бути null для нових ОСББ
+    status: OsbbStatus!
+    "📍 Юридична адреса конкретного ОСББ (бек підтягне її через DataLoader)"
+    legalAddress: Address!
+    """
+    🖼️ Аватарка ОСББ.
+    За замовчуванням (якщо не передати аргумент) бекенд може повертати ORIGINAL,
+    або фронтенд може явно попросити потрібний розмір через круглі дужки.
+    """
+    avatar(variant: AttachmentFileVariant = ORIGINAL): Attachment
+}
+
+
+input UpsertOsbbDetailsInput {
+    id: ID             # Не передаємо при створенні!
+    ekbId: Int
+    name: String!
+    edrpou: String
+}
+
+"""
+Тип, агрегирующий всю статистику по ОСББ
+"""
+type OsbbSummary {
+    # Финансовые показатели (агрегаты из billing_balances)
+    accruedTotal: Float!
+    paidTotal: Float!
+    balanceTotal: Float!
+
+    # Технические показатели (агрегаты из apartments)
+    areaTotal: Float!
+    areaHeatedTotal: Float! # Добавим в сущность квартиры
+    apartmentsCount: Int!
+}

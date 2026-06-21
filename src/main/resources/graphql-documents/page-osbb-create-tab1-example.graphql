@@ -1,0 +1,50 @@
+# 🏗️ Комплексна мутація створення ОСББ з жорстко прописаними даними на вхід
+# Файл: osbb-create-full-request.graphql
+
+mutation CreateFullOsbbInline {
+
+    # 1) Створення самого ОСББ (id та status не передаються)
+    newOsbb: upsertOsbbDetails(input: {
+        name: "ОСББ 'Європейська Оселя 2026'"
+        ekbId: 99432
+    }) {
+        id
+        ekbId
+        name
+        status
+    }
+
+    # 2) Створення юридичної адреси (osbbId: 0 для зв'язування всередині однієї транзакції)
+    newAddress: upsertOsbbAddress(input: {
+        osbbId: 0
+        addressType: LEGAL
+        addressCode: "UA12020010010034456"
+        cityType: CITY
+        cityName: "Дніпро"
+        streetType: STREET
+        streetName: "Європейська"
+        houseNumber: "12А"
+    }) {
+        id
+        fullAddress
+        addressCode
+    }
+
+    # 3) Створення керівника з роздільним ПІБ
+    newStaff: upsertOsbbStaff(input: {
+        osbbId: 0
+        role: "0200100"
+        positionTitle: "Голова правління"
+        lastName: "Петренко"
+        firstName: "Іван"
+        middleName: "Іванович"
+    }) {
+        staffId
+        role
+        positionTitle
+        lastName
+        firstName
+        middleName
+        status
+    }
+}

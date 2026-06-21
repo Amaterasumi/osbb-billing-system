@@ -1,0 +1,24 @@
+# 🏢 Отримання детальних реквізитів ОСББ
+# Файл: osbb-details-example.graphql
+
+query GetOsbbDetailsInline {
+    osbbDetails(osbbId: 15) {
+        id
+        ekbId
+        name
+        edrpou
+        status
+
+        # Юридична адреса
+        legalAddress {
+            id
+            fullAddress
+        }
+
+        # Запитуємо середній розмір аватарки (або ORIGINAL за замовчуванням)
+        avatar(variant: THUMBNAIL_MD) {
+            id
+            fileUrl
+        }
+    }
+}

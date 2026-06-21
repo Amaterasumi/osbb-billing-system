@@ -1,0 +1,26 @@
+{
+  "data": {
+    "staffList": [
+      {
+        "staffId": "42",
+        "role": "CHAIRMAN",
+        "positionTitle": "Голова правління",
+        "lastName": "Петренко",
+        "firstName": "Іван",
+        "middleName": "Іванович",
+        "workPhone": "+380501234567",
+        "status": "EKB_LINKED",
+      },
+      {
+        "staffId": "43",
+        "role": "ACCOUNTANT",
+        "positionTitle": "Головний бухгалтер",
+        "lastName": "Коваленко",
+        "firstName": "Марія",
+        "middleName": "Миколаївна",
+        "workPhone": null,
+        "status": "MANUAL_ENTRY",
+      }
+    ]
+  }
+}

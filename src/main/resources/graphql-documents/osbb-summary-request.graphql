@@ -1,0 +1,12 @@
+# 📊 Запит зведеної фінансово-технічної статистики по будинку
+# Файл: osbb-summary-mock.graphql
+
+query GetOsbbSummaryMock {
+    osbbSummary(osbbId: 1) {
+        accruedTotal
+        paidTotal
+        balanceTotal
+        areaTotal
+        apartmentsCount
+    }
+}

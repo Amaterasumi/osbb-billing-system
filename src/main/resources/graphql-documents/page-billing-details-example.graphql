@@ -1,0 +1,19 @@
+# 📊 Отримання деталізації нарахувань з об'ємами та одиницями виміру
+# Файл: page-billing-details-example.graphql
+
+query GetApartmentAccrualsDetailsInline {
+    billingAccrualsDetails(apartmentId: 77, monthId: 101) {
+        id
+        volume
+        unit
+        calculatedAmount
+        finalAmount
+        isManualCorrected
+        tariff {
+            id
+            name
+            type
+            rate
+        }
+    }
+}

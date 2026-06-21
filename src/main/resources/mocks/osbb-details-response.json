@@ -1,0 +1,19 @@
+{
+  "data": {
+    "osbbDetails": {
+      "id": "15",
+      "ekbId": 99432,
+      "name": "ОСББ 'Європейська Оселя 2026'",
+      "edrpou": "12345678",
+      "status": "EKB_LINKED",
+      "legalAddress": {
+        "id": "105",
+        "fullAddress": "м. Дніпро, вул. Європейська, буд. 12А"
+      },
+      "avatar": {
+        "id": "8843",
+        "fileUrl": "https://storage.bank.ua/osbb-files/avatar_15_md.webp"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "data": {
+    "updateDetails": {
+      "id": "15",
+      "name": "ОСББ 'Європейська Оселя 2026' (Оновлено)",
+      "edrpou": "12345678",
+      "status": "EKB_LINKED"
+    },
+    "saveAccount": {
+      "id": "201",
+      "iban": "UA42300001000002600123456789",
+      "bankMfo": "300001",
+      "status": "ACTIVE",
+      "isPrimary": true
+    },
+    "saveChairman": {
+      "staffId": "42",
+      "role": "CHAIRMAN",
+      "positionTitle": "Голова правління",
+      "lastName": "Petrenko",
+      "firstName": "Ivan",
+      "workPhone": "+380507777777"
+    },
+    "saveAccountant": {
+      "staffId": "43",
+      "role": "ACCOUNTANT",
+      "positionTitle": "Головний бухгалтер",
+      "lastName": "Kovalenko",
+      "firstName": "Mariia",
+      "workPhone": "+380679998877"
+    },
+    "saveTariff": {
+      "id": 10,
+      "name": "Утримання будинку та прибудинкової території",
+      "type": "BY_AREA",
+      "rate": 9.80,
+      "isPrimary": true
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "data": {
+    "apartmentsList": [
+      {
+        "id": "101",
+        "number": "45",
+        "areaTotal": 68.40,
+        "accountNumber": "999111222333",
+        "primaryResident": {
+          "id": "501",
+          "lastName": "Сидоренко",
+          "firstName": "Олег",
+          "middleName": "Миколайович",
+          "phone": "+380501112233"
+        },
+        "residentsList": [
+          {
+            "id": "501",
+            "lastName": "Сидоренко",
+            "firstName": "Олег"
+          },
+          {
+            "id": "502",
+            "lastName": "Сидоренко",
+            "firstName": "Олена"
+          }
+        ],
+        "financials": {
+          "openingBalance": -250.00,
+          "accruedTotal": 581.40,
+          "paidTotal": 581.40,
+          "closingBalance": -250.00
+        }
+      },
+      {
+        "id": "102",
+        "number": "46",
+        "areaTotal": 42.10,
+        "accountNumber": "999111222444",
+        "primaryResident": {
+          "id": "503",
+          "lastName": "Іванова",
+          "firstName": "Марія",
+          "middleName": "Іванівна",
+          "phone": "+380674445566"
+        },
+        "residentsList": [
+          {
+            "id": "503",
+            "lastName": "Іванова",
+            "firstName": "Марія"
+          }
+        ],
+        "financials": {
+          "openingBalance": 1200.50,
+          "accruedTotal": 357.85,
+          "paidTotal": 200.50,
+          "closingBalance": 1357.85
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+extend type Query {
+    "Список квартир ОСББ з мешканцями та фінансами за обраний місяць"
+    apartmentsList(
+        osbbId: Int!
+        monthId: Int
+        page: Int!
+        perPage: Int!
+        "🔍 Рядок пошуку (ПІБ, номер квартири або особовий рахунок)"
+        search: String
+    ): [Apartment!]!
+}
+
+extend type Mutation {
+    """
+    🏢 Створення або оновлення квартири в ОСББ разом із даними її власника (Upsert).
+    Якщо id відсутній — створюється нова квартира та новий мешканець.
+    Якщо id передано — оновлюються дані як квартири, так і її поточного власника.
+    """
+    upsertApartment(input: UpsertApartmentInput!): Apartment!
+}
+
+"""
+📥 Вхідні дані для створення/редагування квартири та її мешканця.
+"""
+input UpsertApartmentInput {
+    "Якщо null — створення, якщо передано — оновлення існуючої квартири"
+    id: ID
+
+    "ID ОСББ, до якого належить квартира"
+    osbbId: Int!
+
+    "Особистий рахунок квартири (унікальний у системі)"
+    accountNumber: String!
+
+    "Номер квартири/приміщення (напр., '45', '12-Б')"
+    number: String!
+
+    "Загальна площа квартири в кв.м"
+    area: Float!
+
+    "Опалювальна площа квартири в кв.м"
+    areaHeated: Float!
+
+    "👤 Дані власника особистого рахунку (оновлюються/створюються разом із квартирою)"
+    primaryResident: ResidentInput!
+}
+
+"""
+📥 Дані мешканця, інтегровані у форму квартири.
+"""
+input ResidentInput {
+    lastName: String!
+    firstName: String!
+    middleName: String
+    phone: String
+    email: String
+}
+
+"""
+Тип для повернення результату створення квартири
+"""
+type Apartment {
+    id: ID!
+    number: String!
+    area: Float!
+    accountNumber: String!
+
+    "Первинний/основний мешканець (завжди віддаємо, якщо запитано)"
+    primaryResident: Resident
+
+    "Усі мешканці квартири (запитується ліниво через граф, без жодних булеанів)"
+    residentsList: [Resident!]
+
+    "Фінанси за поточний відкритий період за замовчуванням"
+    balances: ApartmentBalances
+}
+
+"""
+Тип мешканця (для видачі на фронт).
+"""
+type Resident {
+    id: ID!
+    lastName: String!
+    firstName: String!
+    middleName: String
+    phone: String
+    email: String
+}
+
+"""
+📊 Фінансові показники квартири за конкретний білінговий період.
+Усі розрахунки ведуться на основі особового рахунку.
+"""
+type ApartmentBalances {
+    "Сальдо на початок місяця (мінус — переплата, плюс — борг)"
+    openingBalance: Float!
+
+    "Всього нараховано за поточний місяць"
+    accruedTotal: Float!
+
+    "Всього сплачено мешканцем у поточному місяці"
+    paidTotal: Float!
+
+    "Сальдо на кінець місяця (підсумковий баланс, який перейде на наступний період)"
+    closingBalance: Float!
+}

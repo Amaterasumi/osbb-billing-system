@@ -1,0 +1,66 @@
+uploadOsbbAvatar:
+  post:
+    summary: Загрузка изображения профиля (аватарки) ОСББ
+    description: Принимает графический файл (jpeg, png). Валидирует его размер и формат, загружает в S3-хранилище и обновляет ссылку в профиле ОСББ. Старая аватарка автоматически удаляется из хранилища.
+    tags:
+      - OSBB Media
+    parameters:
+      - name: osbbId
+        in: path
+        required: true
+        description: ID ОСББ, для которого загружается логотип
+        schema:
+          type: integer
+    requestBody:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            type: object
+            required:
+              - file
+            properties:
+              file:
+                type: string
+                format: binary
+                description: Файл изображения (допустимые форматы - JPG, PNG. Макс. размер - 2MB)
+    responses:
+      '200':
+        description: Аватарка успешно загружена. Возвращает новую ссылку.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/osbb-media-models.yaml#/components/schemas/AvatarUploadSuccessResponse'
+      '400':
+        description: Ошибка валидации файла (неверный формат или файл слишком большой).
+        content:
+          application/json:
+            schema:
+              $ref: '../components/osbb-media-models.yaml#/components/schemas/MediaErrorResponse'
+
+deleteOsbbAvatar:
+  delete:
+    summary: Удаление аватарки ОСББ
+    description: Удаляет файл аватарки из S3-хранилища и очищает поле `avatar_url` (выставляет в null) в базе данных для этого ОСББ.
+    tags:
+      - OSBB Media
+    parameters:
+      - name: osbbId
+        in: path
+        required: true
+        description: ID ОСББ, у которого нужно удалить логотип
+        schema:
+          type: integer
+    responses:
+      '200':
+        description: Аватарка успешно удалена.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/osbb-media-models.yaml#/components/schemas/AvatarDeleteSuccessResponse'
+      '404':
+        description: ОСББ не найдено или у него и так не было аватарки.
+        content:
+          application/json:
+            schema:
+              $ref: '../components/common-models.yaml#/components/schemas/ErrorResponse'
